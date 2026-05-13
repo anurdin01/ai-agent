@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>MusicGen — Storyboard Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+:root {
+  /* Editorial light — warm off-white + orange accent */
+  --bg: #faf8f4;            /* warm paper */
+  --bg-elev: #ffffff;
+  --bg-sunken: #f3efe7;
+  --fg: #1b1814;            /* near-black warm */
+  --fg-muted: #6b6357;
+  --fg-subtle: #9b9387;
+  --border: #e8e2d5;
+  --border-strong: #d6cdb9;
+  --accent: #d4541b;        /* warm orange */
+  --accent-fg: #ffffff;
+  --accent-soft: #fbe8dd;
+  --accent-soft-fg: #8a3210;
+  --ok: #4a7c2e;
+  --ok-soft: #e7efd9;
+  --warn: #b7791f;
+  --warn-soft: #f8ecd0;
+  --danger: #b1361a;
+  --info: #2d6a8f;
+  --info-soft: #dceaf2;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(40, 28, 12, 0.04);
+  --shadow: 0 1px 3px rgba(40, 28, 12, 0.06), 0 4px 14px rgba(40, 28, 12, 0.04);
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+[data-theme="dark"] {
+  --bg: #14110d;
+  --bg-elev: #1c1814;
+  --bg-sunken: #0f0c08;
+  --fg: #f4eee2;
+  --fg-muted: #a89e8b;
+  --fg-subtle: #6b6253;
+  --border: #2a251d;
+  --border-strong: #3a3327;
+  --accent-soft: #3a2010;
+  --accent-soft-fg: #f4a36b;
+  --ok-soft: #1f2a14;
+  --warn-soft: #2e2410;
+  --info-soft: #122230;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow: 0 1px 3px rgba(0,0,0,0.5), 0 6px 20px rgba(0,0,0,0.3);
+}
+[data-theme="moody"] {
+  --bg: #181428;
+  --bg-elev: #221c38;
+  --bg-sunken: #110d20;
+  --fg: #f3ecff;
+  --fg-muted: #a89cc4;
+  --fg-subtle: #6a5f86;
+  --border: #2d2546;
+  --border-strong: #3f3560;
+  --accent: #e85590;
+  --accent-soft: #3a1a2c;
+  --accent-soft-fg: #f5a6c8;
+  --info: #8b6cf3;
+  --info-soft: #1f1a3a;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { min-height: 100vh; }
+#root { min-height: 100vh; }
+::selection { background: var(--accent); color: var(--accent-fg); }
+
+/* utility */
+.mono { font-family: var(--font-mono); }
+.serif { font-family: var(--font-serif); }
+button { font-family: inherit; }
+input, textarea, select { font-family: inherit; color: inherit; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg-subtle); }
+
+/* caret blink */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret::after {
+  content: "▌";
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--accent);
+  animation: blink 0.9s steps(1,end) infinite;
+  font-weight: 400;
+}
+
+/* fade-in */
+@keyframes rise {
+  from { transform: translateY(6px); }
+  to   { transform: translateY(0); }
+}
+.rise { animation: rise 0.35s ease-out both; }
+
+/* shimmer */
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 84, 27, 0.12) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* pulse dot */
+@keyframes pulseDot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.4; } }
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+/* scene thumb placeholder */
+.scene-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-sunken);
+}
+.scene-thumb-stripes {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(0,0,0,0.025) 0 14px,
+    rgba(0,0,0,0) 14px 28px
+  );
+}
+.aspect-9-16 { aspect-ratio: 9/16; max-width: 220px; }
+.aspect-1-1 { aspect-ratio: 1/1; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script src="nav-routes.js"></script>
+<script type="text/babel" src="bundle.jsx"></script>
+</body>
+</html>
