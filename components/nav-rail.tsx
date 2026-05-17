@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Clapperboard } from "lucide-react";
+import { Clapperboard, LogOut } from "lucide-react";
+import { auth } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { NAV_ROUTE_ICONS, NAV_ROUTES } from "@/lib/nav-routes";
@@ -12,6 +15,19 @@ import { useApp } from "@/providers/app-providers";
 export function NavRail() {
   const pathname = usePathname();
   const { credits, setTweakOpen } = useApp();
+  const router = useRouter();
+  const user = auth.currentUser;
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push("/login");
+  };
+
+  const getInitials = (name?: string | null, email?: string | null) => {
+    if (name) return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    if (email) return email.substring(0, 2).toUpperCase();
+    return 'U';
+  };
 
   return (
     <nav
@@ -87,12 +103,20 @@ export function NavRail() {
             token
           </span>
         </div>
-        <div
-          title="Arya Pratama"
-          className="flex size-9 items-center justify-center rounded-full border-2 border-card bg-gradient-to-br from-[#e7c89c] to-[#b07a4a] text-sm font-semibold text-white"
+        <button
+          onClick={handleLogout}
+          title={`Logout ${user?.displayName || user?.email || ""}`}
+          className="group relative flex size-9 items-center justify-center rounded-full border-2 border-card bg-gradient-to-br from-purple-500 to-blue-500 text-sm font-semibold text-white overflow-hidden transition-all hover:ring-2 hover:ring-primary/50"
         >
-          AP
-        </div>
+          {user?.photoURL ? (
+            <img src={user.photoURL} alt="Avatar" referrerPolicy="no-referrer" className="h-full w-full object-cover group-hover:opacity-20 transition-opacity" />
+          ) : (
+            <span className="group-hover:opacity-20 transition-opacity">{getInitials(user?.displayName, user?.email)}</span>
+          )}
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+            <LogOut className="size-4 text-white" />
+          </div>
+        </button>
       </div>
     </nav>
   );

@@ -1132,7 +1132,7 @@ const ConfigPanel = ({ config, setConfig, onSubmit, running, submitted, credits 
           <IconLogo size={16} strokeWidth={2}/>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: -0.1 }}>MusicGen</span>
+          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: -0.1 }}>Sorarupa</span>
           <span style={{ fontSize: 10.5, color: 'var(--fg-subtle)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: 0.5 }}>storyboard agent</span>
         </div>
         <Badge color="outline" size="xs" mono style={{ marginLeft: 'auto' }}><IconCoin size={10}/>{credits}</Badge>
@@ -2202,11 +2202,11 @@ function SettingsPage({ credits }) {
               <NotificationsSection/>
             </Section>
 
-            <Section ref={(el) => (sectionRefs.current.account = el)} id="account" title="Account" subtitle="Your identity inside MusicGen.">
+            <Section ref={(el) => (sectionRefs.current.account = el)} id="account" title="Account" subtitle="Your identity inside Sorarupa.">
               <AccountSection/>
             </Section>
 
-            <Section ref={(el) => (sectionRefs.current.api = el)} id="api" title="API Access" subtitle="Use MusicGen programmatically.">
+            <Section ref={(el) => (sectionRefs.current.api = el)} id="api" title="API Access" subtitle="Use Sorarupa programmatically.">
               <ApiSection/>
             </Section>
 
@@ -2978,7 +2978,7 @@ function AgentSection({ logLive, liveIndex, logRef, song, config }) {
         </div>
         <Card style={{ flex: 1, padding: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <span style={{ fontSize: 12, fontWeight: 600 }}>MusicGen Agent</span>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>Sorarupa Agent</span>
             <Badge color="outline" size="xs" mono>{config.planningModel}</Badge>
             <span style={{ fontSize: 11, color: 'var(--fg-subtle)', marginLeft: 'auto', fontFamily: 'var(--font-mono)' }}>just now</span>
           </div>

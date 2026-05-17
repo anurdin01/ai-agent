@@ -288,7 +288,7 @@ function AgentSection({ logLive, liveIndex, logRef, song, config }) {
         </div>
         <Card style={{ flex: 1, padding: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <span style={{ fontSize: 12, fontWeight: 600 }}>MusicGen Agent</span>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>Sorarupa Agent</span>
             <Badge color="outline" size="xs" mono>{config.planningModel}</Badge>
             <span style={{ fontSize: 11, color: 'var(--fg-subtle)', marginLeft: 'auto', fontFamily: 'var(--font-mono)' }}>just now</span>
           </div>

@@ -25,7 +25,7 @@ const ConfigPanel = ({ config, setConfig, onSubmit, running, submitted, credits 
           <IconLogo size={16} strokeWidth={2}/>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: -0.1 }}>MusicGen</span>
+          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: -0.1 }}>Sorarupa</span>
           <span style={{ fontSize: 10.5, color: 'var(--fg-subtle)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: 0.5 }}>storyboard agent</span>
         </div>
         <Badge color="outline" size="xs" mono style={{ marginLeft: 'auto' }}><IconCoin size={10}/>{credits}</Badge>

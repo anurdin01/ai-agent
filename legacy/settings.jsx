@@ -124,11 +124,11 @@ function SettingsPage({ credits }) {
               <NotificationsSection/>
             </Section>
 
-            <Section ref={(el) => (sectionRefs.current.account = el)} id="account" title="Account" subtitle="Your identity inside MusicGen.">
+            <Section ref={(el) => (sectionRefs.current.account = el)} id="account" title="Account" subtitle="Your identity inside Sorarupa.">
               <AccountSection/>
             </Section>
 
-            <Section ref={(el) => (sectionRefs.current.api = el)} id="api" title="API Access" subtitle="Use MusicGen programmatically.">
+            <Section ref={(el) => (sectionRefs.current.api = el)} id="api" title="API Access" subtitle="Use Sorarupa programmatically.">
               <ApiSection/>
             </Section>
 

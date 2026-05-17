@@ -12,6 +12,8 @@ import {
   Download,
 } from "lucide-react";
 
+import { auth } from "@/lib/firebase";
+
 import { ProjectVideoCard, PROJECT_VIDEO_STATUS_MAP } from "@/components/project-video-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -170,6 +172,8 @@ function ActivityRow({
 export function DashboardView() {
   const { credits } = useApp();
   const greeting = greetingFor();
+  const user = auth.currentUser;
+  const displayName = user?.displayName || user?.email || "Guest";
 
   return (
     <main className="bg-background flex min-h-0 min-w-0 flex-1 flex-col">
@@ -198,7 +202,7 @@ export function DashboardView() {
               {greeting},
             </span>
             <TypographyDisplay className="text-[44px] leading-none">
-              Arya Pratama.
+              {displayName}.
             </TypographyDisplay>
             <TypographyP className="text-muted-foreground m-0">
               You have <strong className="text-foreground">3 projects</strong> in

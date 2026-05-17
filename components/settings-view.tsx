@@ -916,7 +916,7 @@ export function SettingsView() {
               innerRef={(el) => void (sectionRefs.current.account = el)}
               id="account"
               title="Account"
-              subtitle="Your identity inside MusicGen."
+              subtitle="Your identity inside Sorarupa."
             >
               <AccountSection />
             </Section>
@@ -924,7 +924,7 @@ export function SettingsView() {
               innerRef={(el) => void (sectionRefs.current.api = el)}
               id="api"
               title="API Access"
-              subtitle="Use MusicGen programmatically."
+              subtitle="Use Sorarupa programmatically."
             >
               <ApiSection />
             </Section>

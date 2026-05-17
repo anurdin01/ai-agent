@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MusicGen — Storyboard Agent",
+  title: "Sorarupa — Storyboard Agent",
   description:
     "Turn any song into a shot-by-shot music video plan with AI storyboarding.",
 };

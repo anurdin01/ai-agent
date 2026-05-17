@@ -207,7 +207,7 @@ function AgentSection({
         <Card className="min-w-0 flex-1 py-4 pr-4 pl-4">
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <TypographyLarge className="text-xs font-semibold">
-              MusicGen Agent
+              Sorarupa Agent
             </TypographyLarge>
             <Badge variant="outline" className="font-mono text-[10px]">
               {config.planningModel}

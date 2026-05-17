@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Film, Layers, Settings2, SlidersHorizontal, Waves } from "lucide-react";
+import { Film, Layers, Settings2, SlidersHorizontal, Waves, ShieldAlert } from "lucide-react";
 
 /**
  * Stable ids shared with legacy hash-router (`legacy/nav-routes.js`).
@@ -10,6 +10,7 @@ export const NAV_ROUTE_IDS = [
   "agent",
   "projects",
   "settings",
+  "admin",
   "tweaks",
 ] as const;
 
@@ -33,6 +34,7 @@ export const NAV_ROUTES: readonly NavRouteEntry[] = [
   { id: "agent", href: "/agent", label: "Music to Video" },
   { id: "projects", href: "/projects", label: "Projects" },
   { id: "settings", href: "/settings", label: "Settings" },
+  { id: "admin", href: "/admin/users", label: "Admin" },
   { id: "tweaks", label: "Tweaks" },
 ];
 
@@ -41,5 +43,6 @@ export const NAV_ROUTE_ICONS = {
   agent: Waves,
   projects: Film,
   settings: Settings2,
+  admin: ShieldAlert,
   tweaks: SlidersHorizontal,
 } as const satisfies Record<NavRouteId, LucideIcon>;
